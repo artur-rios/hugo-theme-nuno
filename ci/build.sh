@@ -2,13 +2,13 @@
 # The `build` check: .github/workflows/build.yml (left as upstream has it), which builds exampleSite with the theme
 # and fails on any Hugo WARN (Hugo exits 0 on a warning, so a missing i18n key or an unresolvable asset path would
 # otherwise pass). The workflow builds with the oldest Hugo theme.toml claims (min_version 0.158.0) and the newest;
-# here it is the pinned Hugo of yggdrasil.yml, the newest the hugomods images have.
+# here it is the pinned Hugo of ci/hugo.sh, the release the sites that use the theme are built with.
 #
 # The site finds the theme as `nuno` under --themesDir, so the checkout (whatever its directory is called) is linked
 # under that name in a temporary directory, which also takes the built site: nothing is written to the checkout but
 # Hugo's own cache, exampleSite/resources/ (ignored by git).
 #
-# yggdrasil.yml runs it in the pinned Hugo image from the repository's root. By hand:
+# yggdrasil.yml runs it in a pinned Node image (Debian) from the repository's root; ci/hugo.sh fetches Hugo. By hand:
 #   docker run --rm -v "$PWD:/src" -w /src <image from yggdrasil.yml> sh ci/build.sh
 set -eu
 
@@ -17,10 +17,14 @@ cd "$(dirname "$0")/.."
 root=$(pwd)
 
 work=$(mktemp -d)
-trap 'rm -rf "$work"' EXIT
+hugo_dir=
+trap 'rm -rf "$work" "$hugo_dir"' EXIT
 mkdir "$work/themes"
 ln -s "$root" "$work/themes/nuno"
 
+# Hugo itself: the pinned release, fetched and checked by ci/hugo.sh.
+# shellcheck source-path=SCRIPTDIR source=hugo.sh
+. ci/hugo.sh
 hugo version
 cd exampleSite
 status=0
