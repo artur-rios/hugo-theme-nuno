@@ -8,7 +8,7 @@
 # release's two linux archives (hugo_<version>_checksums.txt on the release's page) into the two lines below by hand.
 
 # renovate: datasource=github-releases depName=gohugoio/hugo
-HUGO_VERSION=v0.173.2
+HUGO_VERSION=v0.174.0
 HUGO_SHA256_AMD64=39c0e752107a8c38249cc44d5202c702b449a691619f977c4d011bec052c8d02
 HUGO_SHA256_ARM64=403364b52817f753c4e14915b3f847e6ec4ece5c8628b21b8801c0cf1f7c7048
 
